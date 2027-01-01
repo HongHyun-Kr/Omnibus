@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>총망라</title>
+<title>Omnibus</title>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+KR:wght@400;600&display=swap" rel="stylesheet">
 <style>
@@ -688,6 +688,7 @@ select,input[type=text],input[type=search],input[type=number]{height:27px}
 .chip,.tag{height:21px}
 .tren,.teye{width:22px;height:22px}
 .bbtn span{font-size:12.5px;line-height:15px}.rlabel{font-size:11.5px}.rfield,.sbtn{font-size:13px}.rtab{font-size:14px}
+.ovt.stub .ovth{color:var(--muted);font-weight:500}
 </style>
 </head>
 <body>
@@ -768,7 +769,7 @@ select,input[type=text],input[type=search],input[type=number]{height:27px}
   <button class="rtab" role="tab" data-rp="edit" aria-selected="false">Edit</button>
   <button class="rtab" role="tab" data-rp="view" aria-selected="false">View</button>
  </nav>
- <div class="ttl" id="ttl">총망라 바이블</div>
+ <div class="ttl" id="ttl">Omnibus</div>
  <button class="qa" id="qRibbon" title="리본 접기 / 펴기 (Ctrl+F1)">⌃</button>
 </header>
 <div class="ribbon" id="ribbon">
@@ -2328,7 +2329,7 @@ function isStub(t){if(t.kids.length)return false;const h=curHtml(t);if(STUBC[t.i
   if(!v&&!d.querySelector('img,table,pre,figure')){const kids=[...d.children];if(kids.length&&kids.every(k=>/^(UL|OL)$/.test(k.tagName)&&[...k.querySelectorAll('li')].every(li=>/\(p\.\s*\d+[~\-–\d]*\)\s*$/.test(plain(li)))))v=true}
   STUBC[t.id]={h,v};return v}
 function secTabs(S,all){
-  const out=[];for(const d of DOCS)for(const t of d.seq){if(/^(목차|퀴즈 기록)$/.test(t.name0||t.name))continue;if(!all&&!P.showHidden&&(isHidden('t:'+t.id)||isHidden('d:'+d.id)||isStub(t)))continue;if(S.m(t)&&!(t.kids.length&&!t.parent&&S.m(t)&&t.doc.id!=='A'))out.push(t)}
+  const out=[];for(const d of DOCS)for(const t of d.seq){if(/^(목차|퀴즈 기록)$/.test(t.name0||t.name))continue;if(!all&&!P.showHidden&&(isHidden('t:'+t.id)||isHidden('d:'+d.id)))continue;if(S.m(t)&&!(t.kids.length&&!t.parent&&S.m(t)&&t.doc.id!=='A'))out.push(t)}
   return out;
 }
 function tabKey(t){return convertKey('t:'+t.id,P.mode==='doc'?'sec':P.mode)}
@@ -2341,8 +2342,8 @@ function renderHome(paper){
   const units=DOCS.reduce((a,d)=>a+d.seq.reduce((b,t)=>b+(isStub(t)?0:unitsOf(t).length),0),0);
   const cards=homeCards();
   paper.innerHTML=`<div class="homewrap">
-    <div class="hbar"><div class="hpt">총망라 바이블</div><div class="note">세 문서(AMAT 면접 대비 · 렛유인 장비편 · 렛유인 기출편)를 주제별 5개 섹션으로 묶음. 항목을 누르면 이동, 더블클릭하면 이름 바꾸기.</div></div>
-    <div class="htool"><button class="btn pri" id="hOverview">Open Overview</button><button class="btn" id="hSearch">Search</button>${(()=>{const n=P.hidden.length+DOCS.reduce((a,d)=>a+d.seq.filter(t=>isStub(t)).length,0);return n?`<button class="btn" id="hHidden" aria-pressed="${!!P.showHidden}">${P.showHidden?'Hide':'Show'} hidden (${n})</button>`:''})()}<span style="flex:1"></span><span class="note">Source docs</span>${DOCS.map(d=>`<a class="btn lnk" href="${DOCURL[d.id]}" target="_blank" rel="noopener" title="${esc(d.name)} — 새 탭에서 열기">${d.id==='A'?'AMAT':d.id==='B'?'장비편':'기출편'} ↗</a>`).join('')}</div>
+    <div class="hbar"><div class="hpt">Omnibus</div><div class="note">세 문서(AMAT 면접 대비 · 렛유인 장비편 · 렛유인 기출편)를 주제별 5개 섹션으로 묶음. 항목을 누르면 이동, 더블클릭하면 이름 바꾸기.</div></div>
+    <div class="htool"><button class="btn pri" id="hOverview">Open Overview</button><button class="btn" id="hSearch">Search</button>${(()=>{const n=P.hidden.length;return n?`<button class="btn" id="hHidden" aria-pressed="${!!P.showHidden}">${P.showHidden?'Hide':'Show'} hidden (${n})</button>`:''})()}<span style="flex:1"></span><span class="note">Source docs</span>${DOCS.map(d=>`<a class="btn lnk" href="${DOCURL[d.id]}" target="_blank" rel="noopener" title="${esc(d.name)} — 새 탭에서 열기">${d.id==='A'?'AMAT':d.id==='B'?'장비편':'기출편'} ↗</a>`).join('')}</div>
     <div class="hstats">
       <button class="hstat" id="hCont"${last?'':' disabled'}><span class="sl">Continue</span><span class="sv">${last?esc(cleanName(last.unit?last.unit.title:last.title)):'—'}</span><span class="note">${last&&last.doc?esc(last.doc.name):'Nothing read yet'}</span></button>
       <button class="hstat" id="hMarks"><span class="sl">Hard parts</span><span class="sv num">${hard}</span><span class="note">${MARKS.length} marks in total</span></button>
@@ -2438,7 +2439,7 @@ const EYEOFF='<svg viewBox="0 0 16 16" width="13" height="13" aria-hidden="true"
 const isHidden=id=>P.hidden.includes(id);
 function nodeGone(n){if(isHidden(n.id))return 'hid';if(n.id.startsWith('t:')){const t=TAB[n.id.slice(2)];if(t&&isStub(t))return 'empty'}return ''}
 const _treeNodes=treeNodes;
-function fullNodes(){const base=_treeNodes();base.forEach(n=>{if(!n.id.startsWith('d:'))return;const d=DOCM[n.id.slice(2)];const toc=d&&d.seq.find(t=>(t.name0||t.name)==='목차');if(!toc)return;n.kids=n.kids.filter(k=>k.id!=='t:'+toc.id);if(P.mode!=='doc'){n.key='t:'+toc.id;delete n.anchor}});const walk=ns=>ns.filter(n=>{const g=nodeGone(n);n.gone=g;if(g&&!P.showHidden)return false;n.kids=walk(n.kids);if(n.id.startsWith('t:')){const us=n.kids.filter(k=>k.id.startsWith('u:'));if(us.length===1&&n.kids.length>1)n.kids=n.kids.filter(k=>k!==us[0])}return true});return walk(base)}
+function fullNodes(){const base=_treeNodes();base.forEach(n=>{if(!n.id.startsWith('d:'))return;const d=DOCM[n.id.slice(2)];const toc=d&&d.seq.find(t=>(t.name0||t.name)==='목차');if(!toc)return;n.kids=n.kids.filter(k=>k.id!=='t:'+toc.id);if(P.mode!=='doc'){n.key='t:'+toc.id;delete n.anchor}});const walk=ns=>ns.filter(n=>{const g=nodeGone(n);n.gone=g;if(g==='hid'&&!P.showHidden)return false;n.kids=walk(n.kids);if(n.id.startsWith('t:')){const us=n.kids.filter(k=>k.id.startsWith('u:'));if(us.length===1&&n.kids.length>1)n.kids=n.kids.filter(k=>k!==us[0])}return true});return walk(base)}
 
 const SRCL={A:'AMAT',B:'장비편',C:'기출편'};
 P.treeTab=P.treeTab||'topics';
@@ -2553,9 +2554,9 @@ function homeCards(){
     return `<section class="hcard" data-sec="${S.id}"><div class="hhead"><svg class="hico"><use href="#${S.ico}"/></svg><div><div class="htitle">${S.en}</div><div class="hsub">${esc(S.ko)} · ${esc(S.desc)}</div></div><span class="hcnt">${un} units</span></div><ul class="hlist">${rows}</ul></section>`}).join('')}
 function overviewCols(q,cur,addHits){
   return topicTree().map(sec=>{const S=HSEC.find(x=>'s:'+x.id===sec.id);if(!S)return '';
-    const leaves=[];const walk=(n,lv)=>{const ks=tkids(n);const t=tabOf(n);if(t&&!isStub(t)&&!ks.length)leaves.push([n,Math.max(0,lv-1)]);ks.forEach(k=>walk(k,lv+1))};
+    const leaves=[];const walk=(n,lv)=>{const ks=tkids(n);const t=tabOf(n);if(t&&!ks.length)leaves.push([n,Math.max(0,lv-1)]);ks.forEach(k=>walk(k,lv+1))};
     sec.kids.forEach(c=>walk(c,0));
-    const blocks=leaves.map(([n,lv])=>{const t=tabOf(n);const us=unitsOf(t);const tm=cleanName(t.name).toLowerCase().includes(q);
+    const blocks=leaves.map(([n,lv])=>{const t=tabOf(n);if(isStub(t)){if(q&&!cleanName(t.name).toLowerCase().includes(q))return '';return `<div class="ovt stub" style="--lv:${lv}"><div class="ovth" data-k="${esc(n.key||tabKey(t))}">${esc(cleanName(t.name))}<span class="tag" style="margin-left:6px">Empty</span></div></div>`}const us=unitsOf(t);const tm=cleanName(t.name).toLowerCase().includes(q);
       const compact=t.parent&&/면접 Q&A|문제은행/.test(TAB[t.parent].name0||TAB[t.parent].name);let ul=us.filter(u=>q?(tm&&!compact)||u.title.toLowerCase().includes(q):!compact);if(ul.length===1&&cleanName(ul[0].title).replace(/^\d+\.\s*/,'')===cleanName(t.name).replace(/^\d+\.\s*/,''))ul=[];if(q&&!ul.length&&!tm)return '';addHits(Math.max(1,ul.length));
       return `<div class="ovt" style="--lv:${lv}"><div class="ovth" data-k="${esc(n.key||tabKey(t))}">${esc(cleanName(t.name))}${compact?`<span class="hn" style="margin-left:6px">${us.filter(u=>u.i>0).length||us.length}</span>`:''}${S.id==='amat'?'':`<span class="hsrc">${SRCL[t.doc.id]}</span>`}</div><ol>${ul.map(u=>{const k='u:'+t.id+'#'+u.i;const on=cur&&cur.tab===t&&cur.unit&&cur.unit.i==u.i;const st=QST[ukey(t,u.i)];return `<li data-k="${esc(P.mode==='unit'?k:tabKey(t))}" data-u="${esc(k)}" class="${on?'on':''}">${esc(cleanName(u.title))}${st?`<span class="tag ${st.ok/st.n>=.8?'ok':'mid'}">${Math.round(100*st.ok/st.n)}%</span>`:''}</li>`}).join('')}</ol></div>`}).join('');
     if(q&&!blocks)return '';
