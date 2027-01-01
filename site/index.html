@@ -2443,6 +2443,7 @@ function fullNodes(){const base=_treeNodes();base.forEach(n=>{if(!n.id.startsWit
 
 const SRCL={A:'AMAT',B:'장비편',C:'기출편'};
 P.treeTab=P.treeTab||'topics';
+function splitPar(pid){const sec=new Set();for(const k of TAB[pid].kids){for(const S of HSEC){if(S.m(k)){sec.add(S.id);break}}}return sec.size>1}
 function topicNodes(all){
   const map={};(function w(ns){ns.forEach(n=>{map[n.id]=n;w(n.kids)})})(all);
   const out=[];
@@ -2452,7 +2453,7 @@ function topicNodes(all){
     for(const t of ts){if(t.parent&&inS.has(t.parent))continue;
       const node=map['t:'+t.id];const kids=ts.filter(k=>k.parent===t.id).map(k=>map['t:'+k.id]).filter(Boolean);
       const n={...node,kids:kids.length?kids:node.kids,src:SRCL[t.doc.id]};
-      if(t.parent&&!inS.has(t.parent)){const pid='t:'+t.parent;let g=groups[pid];
+      if(t.parent&&!inS.has(t.parent)&&!splitPar(t.parent)){const pid='t:'+t.parent;let g=groups[pid];
         if(!g){const pn=map[pid]||{id:pid,label:TAB[t.parent].name,ico:'i-fold',key:'t:'+t.parent};g=groups[pid]={...pn,kids:[],src:SRCL[t.doc.id]};sec.kids.push(g)}
         delete n.src;g.kids.push(n)}
       else sec.kids.push(n)}
