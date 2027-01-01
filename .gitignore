@@ -1,0 +1,5 @@
+tools/convert/*.docx
+tools/convert/out/
+tools/convert/split_*/
+__pycache__/
+.DS_Store
