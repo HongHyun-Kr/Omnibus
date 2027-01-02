@@ -14,16 +14,22 @@ site/             웹 본체 (claude.ai 아티팩트 "총망라"와 같은 파�
   content.json    세 문서를 변환한 본문 데이터
   img/            본문 그림 (webp)
 tools/convert/    Claude Docs → content.json 변환 스크립트
+tools/build_standalone.py  한 파일짜리 HTML 만들기
+dist/             omnibus-standalone.html
 ```
 
-## 로컬에서 보기
+## 여는 방법
 
-```bash
-cd site && python3 -m http.server 8000
-# http://localhost:8000
-```
+- **한 파일로 열기:** `dist/omnibus-standalone.html`을 내려받아 더블클릭. 본문과 그림이 파일 안에 다 들어 있음
+- **로컬 서버:** `cd site && python3 -m http.server 8000` → http://localhost:8000
+- **GitHub Pages:** Settings → Pages에서 `main` 브랜치 `/site` 폴더를 고르면 링크로 열림. 비공개 저장소의 Pages는 GitHub Pro 이상에서만 됨
 
-`content.json`을 fetch로 읽기 때문에 파일을 더블클릭해서 열면 안 되고 로컬 서버로 열어야 함. 수식은 MathJax(cdnjs)를 불러와서 렌더링함.
+`site/index.html`만 더블클릭하면 브라우저가 옆의 `content.json` 읽기를 막아서 본문이 안 뜸. 수식은 MathJax(cdnjs)를 불러와서 렌더링하므로 인터넷이 필요함.
+
+## claude.ai 밖에서 안 되는 것
+
+- **AI 출제:** Claude 호출 기능이라 아티팩트 안에서만 됨. 밖에서는 버튼이 숨겨지고 일반 퀴즈·빈칸 채우기·문제은행은 그대로 됨
+- **계정 동기화:** 표시·메모·퀴즈 기록·이름 바꾸기는 그 브라우저(localStorage)에만 저장되고 아티팩트 쪽과 따로 놂
 
 ## 주요 기능
 
