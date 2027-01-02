@@ -22,7 +22,7 @@ dist/             omnibus-standalone.html
 
 - **한 파일로 열기:** `dist/omnibus-standalone.html`을 내려받아 더블클릭. 본문과 그림이 파일 안에 다 들어 있음
 - **로컬 서버:** `cd site && python3 -m http.server 8000` → http://localhost:8000
-- **GitHub Pages:** Settings → Pages에서 `main` 브랜치 `/site` 폴더를 고르면 링크로 열림. 비공개 저장소의 Pages는 GitHub Pro 이상에서만 됨
+- **GitHub Pages:** Settings → Pages에서 `main` 브랜치 `/ (root)`를 고르면 링크가 `site/`로 바로 넘어감. 비공개 저장소의 Pages는 GitHub Pro 이상에서만 됨
 
 `site/index.html`만 더블클릭하면 브라우저가 옆의 `content.json` 읽기를 막아서 본문이 안 뜸. 수식은 MathJax(cdnjs)를 불러와서 렌더링하므로 인터넷이 필요함.
 
