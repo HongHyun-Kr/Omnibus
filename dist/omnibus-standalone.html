@@ -692,6 +692,29 @@ select,input[type=text],input[type=search],input[type=number]{height:27px}
 .ovg{font-weight:700;font-size:.92em;color:var(--text2);margin:14px 0 4px;padding:2px 6px;border-radius:5px;display:flex;align-items:baseline;gap:6px;break-after:avoid}
 .ovg[data-k]{cursor:pointer}.ovg[data-k]:hover{background:var(--hov)}
 .ovcb>.ovg:first-child{margin-top:0}
+
+/* v-edit cleanup */
+.paper.editing,.editing{outline:none!important}
+.paper [contenteditable="true"]:focus,.paper [contenteditable="true"]:focus-visible{outline:none!important;box-shadow:none!important}
+.gview .gl{background:none!important;border:0!important;border-radius:0!important;padding:0 .1em!important;color:#8a8780!important}
+.memopop{position:fixed;z-index:70;width:340px;background:var(--panel,#fff);border:1px solid rgba(15,15,15,.08);border-radius:10px;box-shadow:0 14px 36px rgba(15,15,15,.16),0 2px 6px rgba(15,15,15,.08);padding:10px;display:flex;flex-direction:column;gap:8px;font-family:var(--read);animation:mpIn .12s ease-out}
+@keyframes mpIn{from{opacity:0;transform:translateY(-4px)}}
+.mp-tags{display:flex;gap:2px;align-items:center}
+.mp-tags button{display:inline-flex;align-items:center;gap:6px;border:0;background:none;border-radius:6px;padding:5px 9px;font:inherit;font-size:14.5px;color:var(--ink2);cursor:pointer}
+.mp-tags button:hover{background:rgba(15,15,15,.05)}
+.mp-tags button[aria-pressed=true]{background:rgba(15,15,15,.07);color:var(--ink);font-weight:600}
+.mp-tags i{width:11px;height:11px;border-radius:50%;box-shadow:inset 0 0 0 1px rgba(0,0,0,.18)}
+.mp-tags .mp-x{margin-left:auto;font-size:20px;line-height:1;padding:2px 8px;color:var(--ink2)}
+.memopop textarea{width:100%;box-sizing:border-box;border:1px solid var(--line2,#e3e2de);border-radius:7px;padding:8px 10px;min-height:84px;resize:vertical;font:15.5px/1.55 var(--read);color:var(--ink);background:transparent;outline:none;box-shadow:none}
+.memopop textarea:focus{border-color:var(--blue);box-shadow:0 0 0 3px rgba(31,99,181,.14)}
+.mp-foot{display:flex;align-items:center;gap:8px}
+.mp-del{background:none;border:0;color:#c4554d;font:inherit;font-size:14.5px;cursor:pointer;padding:5px 6px;border-radius:6px}
+.mp-del:hover{background:rgba(196,85,77,.08)}
+.mp-hint{margin-left:auto;color:#a3a29e;font-size:13px}
+.mp-save{background:var(--blue);color:#fff;border:0;border-radius:6px;padding:6px 16px;font:inherit;font-size:14.5px;font-weight:600;cursor:pointer}
+#swInd{position:fixed;top:50%;z-index:90;width:44px;height:44px;margin-top:-22px;border-radius:50%;background:var(--panel,#fff);color:var(--ink);box-shadow:0 4px 14px rgba(0,0,0,.18);display:grid;place-items:center;opacity:0;pointer-events:none;transition:opacity .12s}
+#swInd svg{width:22px;height:22px}
+#swInd.l{left:calc(-44px + var(--p,0)*60px)}#swInd.r{right:calc(-44px + var(--p,0)*60px)}#swInd.r svg{transform:scaleX(-1)}
 </style>
 </head>
 <body>
@@ -724,7 +747,7 @@ select,input[type=text],input[type=search],input[type=number]{height:27px}
 <symbol id="I-key" viewBox="0 0 32 32"><g stroke="#3b4049" stroke-width="1.3" stroke-linejoin="round" stroke-linecap="round"><path d="M16 3.5l3.8 7.8 8.6 1.2-6.2 6 1.5 8.5L16 23l-7.7 4 1.5-8.5-6.2-6 8.6-1.2z" fill="#ffc640"/></g></symbol>
 <symbol id="I-edit" viewBox="0 0 32 32"><g stroke="#3b4049" stroke-width="1.3" stroke-linejoin="round" stroke-linecap="round"><path d="M6 26l1.5-6L21 6.5l4.5 4.5L12 24.5z" fill="#ff8a3d"/><path d="M18.5 9l4.5 4.5"/><path d="M6 26l1.5-6 4.5 4.5z" fill="#fff3cf"/><path d="M21 6.5l2-2 4.5 4.5-2 2z" fill="#ff7eb6"/></g></symbol>
 <symbol id="I-save" viewBox="0 0 32 32"><g stroke="#3b4049" stroke-width="1.3" stroke-linejoin="round" stroke-linecap="round"><path d="M5 5h18l4 4v18H5z" fill="#3f7fe0"/><rect x="9" y="5" width="12" height="8" fill="#ffffff"/><rect x="9" y="17" width="14" height="10" fill="#cfe6ff"/><rect x="17" y="7" width="2.5" height="4" fill="#2f4a7a"/></g></symbol>
-<symbol id="I-revert" viewBox="0 0 32 32"><path d="M10.5 9.5H19a7.5 7.5 0 0 1 0 15h-7" fill="none" stroke="#3b4049" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/><path d="M10.5 9.5H19a7.5 7.5 0 0 1 0 15h-7" fill="none" stroke="#ffc640" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/><path d="M12.5 4.5 6.5 9.5l6 5z" fill="#ffc640" stroke="#3b4049" stroke-width="1.3" stroke-linejoin="round"/></symbol>
+<symbol id="I-undo" viewBox="0 0 24 24"><path d="M9 14L4 9l5-5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/><path d="M4 9h10a6 6 0 0 1 0 12h-3" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></symbol><symbol id="I-redo" viewBox="0 0 24 24"><path d="M15 14l5-5-5-5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/><path d="M20 9H10a6 6 0 0 0 0 12h3" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></symbol><symbol id="I-revert" viewBox="0 0 32 32"><path d="M10.5 9.5H19a7.5 7.5 0 0 1 0 15h-7" fill="none" stroke="#3b4049" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/><path d="M10.5 9.5H19a7.5 7.5 0 0 1 0 15h-7" fill="none" stroke="#ffc640" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/><path d="M12.5 4.5 6.5 9.5l6 5z" fill="#ffc640" stroke="#3b4049" stroke-width="1.3" stroke-linejoin="round"/></symbol>
 <symbol id="I-clean" viewBox="0 0 32 32"><g stroke="#3b4049" stroke-width="1.3" stroke-linejoin="round" stroke-linecap="round"><path d="M19 4l3 1-4 11-3-1z" fill="#c8895a"/><path d="M11 14l9 3-2 11H6z" fill="#ffc640"/><path d="M9 21l1.5 7M13 22l.5 6"/><circle cx="25" cy="21" r="1.6" fill="#cfe6ff"/><circle cx="27" cy="26" r="1.2" fill="#cfe6ff"/></g></symbol>
 <symbol id="I-fx" viewBox="0 0 32 32"><g stroke="#3b4049" stroke-width="1.3" stroke-linejoin="round" stroke-linecap="round"><rect x="3.5" y="5" width="25" height="22" rx="2" fill="#fff3cf"/><path d="M14 10c-2-1-3 0-3.5 2L8.5 23c-.4 2-1.6 2.5-3 2M7 15h6" fill="none" stroke="#3f7fe0" stroke-width="1.8"/><path d="M17 13l7 8M24 13l-7 8" stroke="#f0564a" stroke-width="1.8"/></g></symbol>
 <symbol id="I-table" viewBox="0 0 32 32"><g stroke="#3b4049" stroke-width="1.3" stroke-linejoin="round" stroke-linecap="round"><rect x="4" y="6" width="24" height="20" rx="1.5" fill="#ffffff"/><path d="M4 7.5A1.5 1.5 0 0 1 5.5 6h21A1.5 1.5 0 0 1 28 7.5V11H4z" fill="#3cc7b4"/><path d="M4 16h24M4 21h24M12 11v15M20 11v15"/></g></symbol>
@@ -759,11 +782,11 @@ select,input[type=text],input[type=search],input[type=number]{height:27px}
 <div id="app">
 <header class="appbar">
  <button class="qa" id="qHome" title="Home (H)"><svg class="i"><use href="#I-home"/></svg></button>
- <button class="qa" id="qBack" title="뒤로 (Alt+←)"><svg class="i"><use href="#i-back"/></svg></button>
- <button class="qa" id="qFwd" title="앞으로 (Alt+→)"><svg class="i"><use href="#i-fwd"/></svg></button>
+ <button class="qa" id="qBack" title="뒤로 (⌘[ · 트랙패드 두 손가락 →)"><svg class="i"><use href="#i-back"/></svg></button>
+ <button class="qa" id="qFwd" title="앞으로 (⌘] · 트랙패드 두 손가락 ←)"><svg class="i"><use href="#i-fwd"/></svg></button>
  <span class="qsep"></span>
  <button class="qa" id="qUndo" title="실행 취소 (⌘/Ctrl+Z)"><svg class="i"><use href="#i-undo"/></svg></button>
- <button class="qa" id="qRedo" title="다시 실행 (⌘/Ctrl+Y)"><svg class="i"><use href="#i-redo"/></svg></button>
+ <button class="qa" id="qRedo" title="다시 실행 (⇧⌘Z / Ctrl+Y)"><svg class="i"><use href="#i-redo"/></svg></button>
  <button class="qa" id="qSave" title="저장 (⌘/Ctrl+S)"><svg class="i"><use href="#i-save"/></svg></button>
  <nav class="rtabs" role="tablist">
   <button class="rtab" role="tab" data-rp="home" aria-selected="true">Home</button>
@@ -828,21 +851,21 @@ select,input[type=text],input[type=search],input[type=number]{height:27px}
    <button class="bbtn" id="eRevert" title="이 탭을 원본으로 되돌림"><svg class="I"><use href="#I-revert"/></svg><span>Revert</span></button>
   </div><div class="rlabel">Document</div></div>
   <div class="rgroup"><div class="rbody"><div class="scol">
-   <div class="srow"><select id="fFont" title="글꼴" style="width:104px"><option value="">글꼴</option><option value="Noto Sans KR">본고딕</option><option value="Nanum Gothic">나눔고딕</option><option value="Noto Serif KR">본명조</option><option value="Malgun Gothic">맑은 고딕</option><option value="JetBrains Mono">고정폭</option></select>
-    <select id="fSize" title="글자 크기" style="width:60px"><option value="">Size</option><option>10</option><option>11</option><option>12</option><option>13</option><option>14</option><option>15</option><option>16</option><option>18</option><option>20</option><option>24</option><option>28</option></select>
+   <div class="srow"><select hidden style="display:none" id="fFont" title="글꼴" style="width:104px"><option value="">글꼴</option><option value="Noto Sans KR">본고딕</option><option value="Nanum Gothic">나눔고딕</option><option value="Noto Serif KR">본명조</option><option value="Malgun Gothic">맑은 고딕</option><option value="JetBrains Mono">고정폭</option></select>
+    <select hidden style="display:none" id="fSize" title="글자 크기" style="width:60px"><option value="">Size</option><option>10</option><option>11</option><option>12</option><option>13</option><option>14</option><option>15</option><option>16</option><option>18</option><option>20</option><option>24</option><option>28</option></select>
     <select id="fBlock" title="문단 스타일" style="width:78px"><option value="">Style</option><option value="p">본문</option><option value="h2">제목 1</option><option value="h3">제목 2</option><option value="h4">제목 3</option><option value="blockquote">인용</option><option value="pre">코드</option></select></div>
    <div class="srow">
     <button class="tb" data-cmd="bold" title="굵게 (⌘/Ctrl+B)"><b>B</b></button><button class="tb" data-cmd="italic" title="기울임 (⌘/Ctrl+I)"><i>I</i></button><button class="tb" data-cmd="underline" title="밑줄 (⌘/Ctrl+U)"><u>U</u></button><button class="tb" data-cmd="strikeThrough" title="취소선"><s>S</s></button>
     <button class="tb" data-cmd="superscript" title="위 첨자 (⌘/Ctrl+.)">x²</button><button class="tb" data-cmd="subscript" title="아래 첨자 (⌘/Ctrl+,)">x₂</button>
-    <label class="tb" title="글자 색"><input type="color" id="fColor" value="#c0392b" style="width:18px;height:16px;border:0"></label>
-    <label class="tb" title="형광펜"><input type="color" id="fHi" value="#fff3a0" style="width:18px;height:16px;border:0"></label>
-    <button class="tb" data-cmd="removeFormat" title="글자 서식 지우기">T̸</button>
+    <label style="display:none" class="tb" title="글자 색"><input type="color" id="fColor" value="#c0392b" style="width:18px;height:16px;border:0"></label>
+    <label style="display:none" class="tb" title="형광펜"><input type="color" id="fHi" value="#fff3a0" style="width:18px;height:16px;border:0"></label>
+    <button style="display:none" class="tb" data-cmd="removeFormat" title="글자 서식 지우기">T̸</button>
    </div>
   </div></div><div class="rlabel">Font</div></div>
   <div class="rgroup"><div class="rbody"><div class="scol">
-   <div class="srow"><button class="tb" data-cmd="justifyLeft" title="왼쪽 정렬">⯇</button><button class="tb" data-cmd="justifyCenter" title="가운데 정렬">≡</button><button class="tb" data-cmd="justifyRight" title="오른쪽 정렬">⯈</button><button class="tb" data-cmd="justifyFull" title="양쪽 정렬">☰</button>
+   <div class="srow"><button style="display:none" class="tb" data-cmd="justifyLeft" title="왼쪽 정렬">⯇</button><button style="display:none" class="tb" data-cmd="justifyCenter" title="가운데 정렬">≡</button><button style="display:none" class="tb" data-cmd="justifyRight" title="오른쪽 정렬">⯈</button><button style="display:none" class="tb" data-cmd="justifyFull" title="양쪽 정렬">☰</button>
     <button class="tb" data-cmd="insertUnorderedList" title="글머리 기호">•</button><button class="tb" data-cmd="insertOrderedList" title="번호 매기기">1.</button><button class="tb" data-cmd="outdent" title="내어쓰기 (Shift+Tab)">⇤</button><button class="tb" data-cmd="indent" title="들여쓰기 (Tab)">⇥</button></div>
-   <div class="srow"><label class="rfield">Before <select id="pTop"><option value="">—</option><option>0</option><option>4</option><option>8</option><option>12</option><option>16</option><option>24</option><option>32</option></select></label>
+   <div class="srow" style="display:none"><label class="rfield">Before <select id="pTop"><option value="">—</option><option>0</option><option>4</option><option>8</option><option>12</option><option>16</option><option>24</option><option>32</option></select></label>
     <label class="rfield">After <select id="pBot"><option value="">—</option><option>0</option><option>4</option><option>8</option><option>12</option><option>16</option><option>24</option><option>32</option></select></label>
     <label class="rfield">Line <select id="pLh"><option value="">—</option><option>1.2</option><option>1.5</option><option>1.75</option><option>2</option><option>2.5</option></select></label>
     <label class="rfield">Indent <select id="pInd"><option value="">—</option><option value="0">0</option><option value="1">1단</option><option value="2">2단</option><option value="3">3단</option></select></label></div>
@@ -856,7 +879,7 @@ select,input[type=text],input[type=search],input[type=number]{height:27px}
    </div>
    <div class="scol"><button class="sbtn" id="iKey"><svg class="i"><use href="#I-key"/></svg>Key</button></div>
   </div><div class="rlabel">Insert</div></div>
-  <div class="rgroup"><div class="rbody">
+  <div class="rgroup" style="display:none"><div class="rbody">
    <button class="bbtn" id="eClean" title="뒤섞인 서식을 문서 기본 양식으로 정리"><svg class="I"><use href="#I-clean"/></svg><span>Clean Format</span></button>
   </div><div class="rlabel">Clean Up</div></div>
  </div>
@@ -1318,19 +1341,32 @@ function addMark(type,memo){
   log(`표시 추가: “${m.text.slice(0,30)}” (${MTYPE[type][0]})`);renderSet();if(curMsg==='marks')renderMsg();renderTree(true);
 }
 function applyMarksOne(el,m){const r=findTextIn(Array.isArray(el)?el:[el],m.text,m.pre,m.post);if(r)wrapRange(r,()=>{const k=document.createElement('mark');k.className='mk '+m.type+(m.memo?' memo':'');k.dataset.m=m.id;k.title=MTYPE[m.type][0]+(m.memo?' · Note: '+m.memo:'');return k})}
+function closeMemo(){const p=$('#memoPop');if(p)p.remove()}
 function memoDialog(m0){
   const si=m0?null:selInfo();if(!m0&&!si){toast('메모를 달 부분을 먼저 선택');return}
-  const text=m0?m0.text:si.text;
-  dialog('메모',`<p class="note">“${esc(text.slice(0,140))}${text.length>140?'…':''}”</p>
-   <div class="btnrow" id="dmType">${Object.entries(MTYPE).map(([k,v])=>`<button class="btn" data-t="${k}" aria-pressed="${(m0?m0.type:'confuse')===k}"><span class="sw" style="background:${v[1]}"></span> ${v[0]}</button>`).join('')}</div>
-   <textarea id="dmText" placeholder="왜 어려운지, 헷갈리는 포인트, 나중에 확인할 것 등">${esc(m0?m0.memo:'')}</textarea>`,
-   [m0?['Delete',()=>{delMark(m0.id)},'']:null,['Cancel',null,''],['Save',()=>{
-     const type=$('#dmType [aria-pressed=true]').dataset.t, memo=$('#dmText').value.trim();
-     if(m0){m0.type=type;m0.memo=memo;saveMarks();render();renderMsg()}else{const keep=si;getSelection().removeAllRanges();getSelection().addRange(keep.range);addMark(type,memo)}
-   },'pri']].filter(Boolean));
-  $$('#dmType .btn').forEach(b=>b.onclick=()=>$$('#dmType .btn').forEach(x=>x.setAttribute('aria-pressed',x===b)));
-  setTimeout(()=>$('#dmText').focus(),30);
+  const mkEl=m0&&$(`mark.mk[data-m="${m0.id}"]`);
+  const rc=(mkEl||(si&&si.range)).getBoundingClientRect();
+  closeMemo();hideSelPop();
+  let type=m0?m0.type:'confuse';
+  const pop=document.createElement('div');pop.id='memoPop';pop.className='memopop';
+  pop.innerHTML=`<div class="mp-tags">${Object.entries(MTYPE).map(([k,v])=>`<button data-t="${k}" aria-pressed="${type===k}"><i style="background:${v[1]}"></i>${v[0]}</button>`).join('')}<button class="mp-x" title="닫기 (Esc)">×</button></div>
+   <textarea placeholder="메모 (없어도 됨)">${esc(m0?m0.memo:'')}</textarea>
+   <div class="mp-foot">${m0?'<button class="mp-del">Delete</button>':''}<span class="mp-hint">⌘↵</span><button class="mp-save">Save</button></div>`;
+  document.body.appendChild(pop);
+  const W=pop.offsetWidth,H=pop.offsetHeight;
+  pop.style.left=clamp(rc.left,8,innerWidth-W-8)+'px';
+  pop.style.top=(rc.bottom+8+H<innerHeight?rc.bottom+8:Math.max(8,rc.top-H-8))+'px';
+  const keep=si&&si.range.cloneRange();
+  const save=()=>{const memo=pop.querySelector('textarea').value.trim();closeMemo();
+    if(m0){m0.type=type;m0.memo=memo;saveMarks();$$(`mark.mk[data-m="${m0.id}"]`).forEach(k=>{k.className='mk '+type+(memo?' memo':'');k.title=MTYPE[type][0]+(memo?' · Note: '+memo:'')});renderMsg&&renderMsg()}
+    else{const s=getSelection();s.removeAllRanges();s.addRange(keep);addMark(type,memo)}};
+  pop.querySelectorAll('.mp-tags [data-t]').forEach(b=>b.onclick=()=>{type=b.dataset.t;pop.querySelectorAll('.mp-tags [data-t]').forEach(x=>x.setAttribute('aria-pressed',x===b))});
+  pop.querySelector('.mp-x').onclick=closeMemo;pop.querySelector('.mp-save').onclick=save;
+  const del=pop.querySelector('.mp-del');if(del)del.onclick=()=>{closeMemo();delMark(m0.id)};
+  pop.addEventListener('keydown',e=>{if(e.key==='Escape'){e.stopPropagation();closeMemo()}if(e.key==='Enter'&&(e.metaKey||e.ctrlKey)){e.preventDefault();save()}});
+  setTimeout(()=>pop.querySelector('textarea').focus(),20);
 }
+document.addEventListener('mousedown',e=>{const p=$('#memoPop');if(p&&!p.contains(e.target))closeMemo()},true);
 function delMark(id){MARKS=MARKS.filter(m=>m.id!==id);saveMarks();$$(`mark.mk[data-m="${id}"]`).forEach(unwrap);renderSet();renderMsg();renderTree(true);log('Remove mark')}
 function markTab(m){
   if(TAB[m.tab])return TAB[m.tab];
@@ -1405,9 +1441,35 @@ function commitAll(){
   if(dirty.size){log(`저장: ${[...dirty].map(id=>TAB[id].name).join(', ')}`)}
   dirty.clear();
 }
-function exec(cmd,val){document.execCommand('styleWithCSS',false,false);document.execCommand(cmd,false,val);onEdited()}
+const UNDO=[],REDO=[];let undoT=0;
+function curTabEl(){const s=getSelection();const n=s.rangeCount&&s.anchorNode;const el=n&&(n.nodeType===1?n:n.parentNode).closest('.tabdoc');return el||curEls[0]}
+function pushUndo(el){if(!el||!el.dataset.tab)return;UNDO.push({tid:el.dataset.tab,html:el.innerHTML});if(UNDO.length>150)UNDO.shift();REDO.length=0}
+function undoStep(dir){const A=dir<0?UNDO:REDO,B=dir<0?REDO:UNDO;
+  while(A.length&&!$('#tab-'+A[A.length-1].tid))A.pop();
+  const sn=A.pop();if(!sn){toast(dir<0?'되돌릴 게 없음':'다시 할 게 없음');return}
+  const el=$('#tab-'+sn.tid),d=$('#desk'),st=d.scrollTop;B.push({tid:sn.tid,html:el.innerHTML});el.innerHTML=sn.html;$$('[data-x],.emo',el).forEach(x=>x.contentEditable='false');d.scrollTop=st;
+  dirty.add(sn.tid);autoSave();setSaveState('Editing…','warn')}
+$('#paper').addEventListener('beforeinput',e=>{if(e.inputType==='historyUndo'||e.inputType==='historyRedo'){e.preventDefault();undoStep(e.inputType==='historyUndo'?-1:1);return}const el=e.target.closest&&e.target.closest('.tabdoc');const now=Date.now();if(now-undoT>700||/Paragraph|format|Delete.*(Word|Line)|FromPaste|FromDrop/.test(e.inputType))pushUndo(el);undoT=now},true);
+function exec(cmd,val){pushUndo(curTabEl());document.execCommand('styleWithCSS',false,false);document.execCommand(cmd,false,val);onEdited()}
 function onEdited(){const s=getSelection();if(!s.rangeCount)return;const el=(s.anchorNode&&(s.anchorNode.nodeType===1?s.anchorNode:s.anchorNode.parentNode)).closest('.tabdoc');if(el&&el.dataset.tab){dirty.add(el.dataset.tab);autoSave();setSaveState('Editing…','warn')}}
-function needEdit(){if(!editing){toggleEdit(true);toast('편집 모드를 켰음. 다시 선택하고 눌러 줘');return false}const s=getSelection();if(!s.rangeCount||!$('#paper').contains(s.anchorNode)){toast('본문 안을 먼저 클릭하거나 선택');return false}return true}
+const EBL='p,li,h1,h2,h3,h4,h5,td,th,blockquote,pre,figcaption';
+function caretKey(){const s=getSelection();if(!s.rangeCount)return null;const r=s.getRangeAt(0);
+  const n=r.startContainer.nodeType===1?r.startContainer:r.startContainer.parentNode;const el=n.closest('.tabdoc');if(!el)return null;
+  const b=n.closest(EBL);const bl=$$(EBL,el);const bi=b?bl.indexOf(b):-1;const base=b||el;
+  const off=x=>{const q=document.createRange();q.selectNodeContents(base);try{q.setEnd(x.c,x.o)}catch(_){return 0}return q.toString().length};
+  return {tid:el.dataset.tab,bi,a:off({c:r.startContainer,o:r.startOffset}),z:off({c:r.endContainer,o:r.endOffset}),top:base.getBoundingClientRect().top}}
+function caretBlock(k){const el=$('#tab-'+k.tid);if(!el)return null;return k.bi>=0?$$(EBL,el)[k.bi]||el:el}
+function restoreCaret(k,keepPos){const base=caretBlock(k);if(!base)return;
+  const at=n=>{let left=n;for(const t of textNodesOf(base)){const L=t.nodeValue.length;if(left<=L)return [t,left];left-=L}return [base,base.childNodes.length]};
+  const [a,ao]=at(k.a),[z,zo]=at(k.z);const r=document.createRange();try{r.setStart(a,ao);r.setEnd(z,zo)}catch(_){r.selectNodeContents(base);r.collapse(true)}
+  const s=getSelection();s.removeAllRanges();s.addRange(r);
+  const d=$('#desk');if(keepPos&&!d.hidden){d.scrollTop+=base.getBoundingClientRect().top-k.top;pinBlock(base,k.top)}}
+function pinBlock(el,top,ms=1800){const d=$('#desk');const fix=()=>{if(!el.isConnected)return;const dy=el.getBoundingClientRect().top-top;if(Math.abs(dy)>1)d.scrollTop+=dy};
+  const ro=new ResizeObserver(fix);ro.observe($('#paper'));const stop=()=>{ro.disconnect();d.removeEventListener('wheel',stop);d.removeEventListener('keydown',stop)};
+  d.addEventListener('wheel',stop,{passive:true,once:true});setTimeout(stop,ms)}
+function needEdit(){
+  if(!editing){const k=caretKey();const wasDoc=!$('#desk').hidden;toggleEdit(true,true);if(k){restoreCaret(k,wasDoc);if(!wasDoc){const b=caretBlock(k);b&&b.scrollIntoView({block:'center'})}}}
+  const s=getSelection();if(!s.rangeCount||!$('#paper').contains(s.anchorNode)){toast('본문에서 바꿀 곳을 먼저 클릭해 줘');return false}return true}
 $$('[data-cmd]').forEach(b=>{b.addEventListener('mousedown',e=>e.preventDefault());b.onclick=()=>{if(needEdit())exec(b.dataset.cmd)}});
 function spanStyle(prop,val){
   if(!needEdit())return;const s=getSelection();if(s.isCollapsed){toast('글자를 선택해 줘');return}
@@ -1435,7 +1497,7 @@ $('#pTop').onchange=e=>{const v=e.target.value;e.target.value='';if(v!=='')block
 $('#pBot').onchange=e=>{const v=e.target.value;e.target.value='';if(v!=='')blockStyle(b=>b.style.marginBottom=v+'px')};
 $('#pLh').onchange=e=>{const v=e.target.value;e.target.value='';if(v)blockStyle(b=>b.style.lineHeight=v)};
 $('#pInd').onchange=e=>{const v=e.target.value;e.target.value='';if(v!=='')blockStyle(b=>b.style.marginLeft=v==='0'?'':(v*1.6)+'em')};
-function insertHTML(h){if(!needEdit())return;document.execCommand('insertHTML',false,h);onEdited()}
+function insertHTML(h){if(!needEdit())return;pushUndo(curTabEl());document.execCommand('insertHTML',false,h);onEdited()}
 $('#iTable').onclick=()=>{if(!editing){toggleEdit(true)}
   dialog('표 삽입','<label class="chk">행 <input type="number" id="tr" value="3" min="1" max="30" style="width:60px"> 열 <input type="number" id="tc" value="3" min="1" max="10" style="width:60px"></label><label class="chk"><input type="checkbox" id="th" checked> 첫 행을 머리글로</label>',
   [['Cancel',null,''],['Insert',()=>{const r=+$('#tr').value,c=+$('#tc').value,th=$('#th').checked;let h='<table><tbody>';for(let i=0;i<r;i++){h+='<tr>';for(let j=0;j<c;j++)h+=(i===0&&th)?'<th><p>머리글</p></th>':'<td><p><br></p></td>';h+='</tr>'}h+='</tbody></table><p><br></p>';restoreSel();insertHTML(h)},'pri']])};
@@ -1444,12 +1506,14 @@ function restoreSel(){if(savedRange){const s=getSelection();s.removeAllRanges();
 ['#iTable','#iFx','#iTip','#iExtra','#iKey'].forEach(s=>$(s).addEventListener('mousedown',saveSel));
 function toggleCallout(emo,type){if(!needEdit())return;const bl0=selBlocks()[0];if(!bl0)return;
   const dk0=bl0.closest('[data-dk]');let bl=dk0&&dk0.closest('.tabdoc')?dk0:(bl0.closest('li')||bl0);
-  const cur=bl.getAttribute('data-dk');
-  const strip=el=>{const em=el.querySelector('.emo');if(em)em.remove();const tn=textNodesOf(el)[0];if(tn)tn.nodeValue=tn.nodeValue.replace(/^\s*(💡|🔋|⭐️?|⚠️?|📺)\s*/u,'')};
+  pushUndo(bl.closest('.tabdoc'));const cur=bl.getAttribute('data-dk');
+  const strip=el=>{el.querySelectorAll('.emo').forEach(x=>{if(!x.previousSibling||!x.previousSibling.textContent.trim())x.remove()});const tn=textNodesOf(el).find(n=>n.nodeValue.trim());if(tn){let v=tn.nodeValue,o;do{o=v;v=v.replace(/^\s*(💡|🔋|⭐️?|⚠️?|📺)\s*/u,'')}while(v!==o);tn.nodeValue=v}};
   if(bl.tagName==='BLOCKQUOTE'&&cur){const ps=[...bl.children];strip(bl);ps.forEach(p=>bl.before(p));bl.remove();bl=ps[0]||bl}
   else if(cur)strip(bl);
-  if(cur!==type){const tn=textNodesOf(bl)[0];if(tn)tn.nodeValue=emo+' '+tn.nodeValue;else bl.prepend(emo+' ')}
-  onEdited();rerenderSoon()}
+  bl.removeAttribute('data-dk');bl.removeAttribute('data-lab');
+  if(cur!==type){const tn=textNodesOf(bl)[0];if(tn)tn.nodeValue=emo+' '+tn.nodeValue;else bl.prepend(emo+' ');
+    const le=leadEmoji(bl);if(le){bl.setAttribute('data-dk',le.k);bl.setAttribute('data-lab',le.lab);wrapLead(le.tn,le.e);le.tn.parentNode.querySelector('.emo')&&(bl.querySelector('.emo').contentEditable='false')}}
+  const t=bl.closest('.tabdoc');if(t){dirty.add(t.dataset.tab);autoSave();setSaveState('Editing…','warn')}}
 $('#iTip').onclick=()=>toggleCallout('💡','tip');
 $('#iExtra').onclick=()=>toggleCallout('🔋','extra');
 $('#iKey').onclick=()=>toggleCallout('⭐','key');
@@ -2224,11 +2288,11 @@ $('#gview').addEventListener('click',e=>{const b=e.target.closest('.blankmode b'
 function toggleBlank(){P.blank=!P.blank;$('#gview').classList.toggle('blankmode',P.blank);$$('#gview b.rv').forEach(b=>b.classList.remove('rv'));syncPressed();toast(P.blank?'굵은 핵심어를 가림 — 누르면 하나씩 보임':'가리기 끔')}
 
 /* ---------- editing ---------- */
-function toggleEdit(force){
+function toggleEdit(force,quiet){
   const on=force!=null?force:!editing;if(on===editing)return;
   if(!on)commitAll();
   editing=on;$('#eToggle').setAttribute('aria-pressed',on);$('#gEdit').setAttribute('aria-pressed',on);
-  if(on){hideSelPop();if(P.blank)toggleBlank();P.exm==='show'||setExm('show');P.tipm==='hide'&&setTipm('inline');render();rtab('edit');toast('편집 모드 — 문서 형태로 바뀜. 고치면 자동 저장');log('편집 모드 켬')}
+  if(on){hideSelPop();if(P.blank)toggleBlank();P.exm==='show'||setExm('show');P.tipm==='hide'&&setTipm('inline');const d=$('#desk'),st=d.scrollTop;render();if(!d.hidden)d.scrollTop=st;rtab('edit');quiet||toast('편집 모드 — 고치면 자동 저장');log('편집 모드 켬')}
   else{render();log('편집 모드 끔')}
 }
 $('#paper').addEventListener('input',e=>{const el=e.target.closest('.tabdoc');if(!el||!el.dataset.tab)return;dirty.add(el.dataset.tab);setSaveState('Editing…','warn');autoSave()});
@@ -2287,7 +2351,7 @@ $('#bQuiz').onclick=()=>startQuiz();$('#bAiQuiz').onclick=()=>aiQuiz();$('#bCloz
 $('#bBlankView').onclick=toggleBlank;$('#bModelsPanel').onclick=()=>showSide('models');
 $('#eToggle').onclick=$('#gEdit').onclick=()=>toggleEdit();
 $('#eSave').onclick=$('#qSave').onclick=()=>{commitAll();setSaveState('Saved','ok');toast('저장됨')};
-$('#qUndo').onclick=()=>{if(editing)document.execCommand('undo')};$('#qRedo').onclick=()=>{if(editing)document.execCommand('redo')};
+['#qUndo','#qRedo'].forEach(s=>$(s).addEventListener('mousedown',e=>e.preventDefault()));$('#qUndo').onclick=()=>undoStep(-1);$('#qRedo').onclick=()=>undoStep(1);
 $('#bModels').onclick=()=>{P.models=!P.models;savePrefs();syncPressed();render({slide:0})};
 $('#bFoldAll').onclick=()=>{if(!$('#deck').hidden){toast('문서 보기에서 쓰는 기능');return}$$('#paper h2,#paper h3,#paper h4').filter(h=>!h.hasAttribute('data-title')&&!h.closest('.fhide')).reverse().forEach(h=>toggleFold(h,true))};
 $('#bUnfoldAll').onclick=()=>$$('#paper .folded').forEach(h=>toggleFold(h,false));
@@ -2298,6 +2362,8 @@ $('#vTheme').onclick=()=>{const dark=P.theme?P.theme==='dark':matchMedia('(prefe
 $('#vPrint').onclick=()=>{if(!$('#deck').hidden){P.view='doc';render();setTimeout(()=>{print();P.view='slide';render()},400)}else print()};
 document.addEventListener('keydown',e=>{
   const k=(e.code&&/^Key[A-Z]$/.test(e.code))?(e.shiftKey&&!(e.ctrlKey||e.metaKey)?e.code.slice(3):e.code.slice(3).toLowerCase()):e.key,mod=e.ctrlKey||e.metaKey;const typing=/INPUT|TEXTAREA|SELECT/.test(e.target.tagName)||e.target.isContentEditable;
+  if(mod&&(k==='z'||k==='y')&&editing&&e.target.closest&&e.target.closest('#paper')){e.preventDefault();undoStep(k==='y'||e.shiftKey?1:-1);return}
+  if(mod&&(k==='['||e.code==='BracketLeft')&&!typing){e.preventDefault();back();return}if(mod&&(k===']'||e.code==='BracketRight')&&!typing){e.preventDefault();fwd();return}
   if(mod&&k==='f'){e.preventDefault();openSearch(getSelection().toString().trim().slice(0,60)||null);return}
   if(mod&&k==='s'){e.preventDefault();commitAll();setSaveState('Saved','ok');toast('저장됨');return}
   if(mod&&k==='e'){e.preventDefault();toggleEdit();return}
@@ -2316,6 +2382,16 @@ document.addEventListener('keydown',e=>{
   if(k==='['){step(-1)}else if(k===']'){step(1)}else if(k==='f'||k==='F'){focusMode()}else if(k==='t'||k==='T'){toggleTree()}else if(k==='s'||k==='S'){toggleSideP()}else if(k==='v'||k==='V'){setView($('#deck').hidden?'slide':'doc')}else if(k==='b'||k==='B'){toggleBlank()}
 });
 window.addEventListener('beforeunload',()=>{if(dirty.size)commitAll()});
+(()=>{let acc=0,last=0,lock=0,hideT;const ind=document.createElement('div');ind.id='swInd';ind.innerHTML='<svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>';document.body.appendChild(ind);
+ const hide=()=>{ind.style.opacity=0;acc=0};
+ addEventListener('wheel',e=>{if(e.ctrlKey)return;const ax=Math.abs(e.deltaX),ay=Math.abs(e.deltaY);if(ax<4||ax<ay*1.6)return;
+  for(let n=e.target;n&&n.nodeType===1&&n!==document.body;n=n.parentNode){const ox=getComputedStyle(n).overflowX;if(/auto|scroll/.test(ox)&&n.scrollWidth>n.clientWidth+1){if(e.deltaX<0?n.scrollLeft>0:n.scrollLeft+n.clientWidth<n.scrollWidth-1)return}}
+  e.preventDefault();const now=Date.now();if(now<lock)return;if(now-last>250)acc=0;last=now;acc+=e.deltaX;
+  const canGo=acc<0?HIST.i>0:HIST.i<HIST.a.length-1;const p=Math.min(1,Math.abs(acc)/140);
+  ind.className=acc<0?'l':'r';ind.style.opacity=canGo?.25+p*.75:.15;ind.style.setProperty('--p',p);
+  clearTimeout(hideT);hideT=setTimeout(hide,260);
+  if(p>=1&&canGo){lock=now+650;acc<0?back():fwd();setTimeout(hide,120)}},{passive:false});
+})();
 $('#deck').addEventListener('scroll',hideSelPop,{passive:true});
 
 /* ================= Home + Overview ================= */
