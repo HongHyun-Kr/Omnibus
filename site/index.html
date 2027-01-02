@@ -689,6 +689,9 @@ select,input[type=text],input[type=search],input[type=number]{height:27px}
 .tren,.teye{width:22px;height:22px}
 .bbtn span{font-size:12.5px;line-height:15px}.rlabel{font-size:11.5px}.rfield,.sbtn{font-size:13px}.rtab{font-size:14px}
 .ovt.stub .ovth{color:var(--muted);font-weight:500}
+.ovg{font-weight:700;font-size:.92em;color:var(--text2);margin:14px 0 4px;padding:2px 6px;border-radius:5px;display:flex;align-items:baseline;gap:6px;break-after:avoid}
+.ovg[data-k]{cursor:pointer}.ovg[data-k]:hover{background:var(--hov)}
+.ovcb>.ovg:first-child{margin-top:0}
 </style>
 </head>
 <body>
@@ -755,7 +758,6 @@ select,input[type=text],input[type=search],input[type=number]{height:27px}
       </svg>
 <div id="app">
 <header class="appbar">
- <svg class="i"><use href="#i-logo"/></svg>
  <button class="qa" id="qHome" title="Home (H)"><svg class="i"><use href="#I-home"/></svg></button>
  <button class="qa" id="qBack" title="뒤로 (Alt+←)"><svg class="i"><use href="#i-back"/></svg></button>
  <button class="qa" id="qFwd" title="앞으로 (Alt+→)"><svg class="i"><use href="#i-fwd"/></svg></button>
@@ -2555,11 +2557,13 @@ function homeCards(){
     return `<section class="hcard" data-sec="${S.id}"><div class="hhead"><svg class="hico"><use href="#${S.ico}"/></svg><div><div class="htitle">${S.en}</div><div class="hsub">${esc(S.ko)} · ${esc(S.desc)}</div></div><span class="hcnt">${un} units</span></div><ul class="hlist">${rows}</ul></section>`}).join('')}
 function overviewCols(q,cur,addHits){
   return topicTree().map(sec=>{const S=HSEC.find(x=>'s:'+x.id===sec.id);if(!S)return '';
-    const leaves=[];const walk=(n,lv)=>{const ks=tkids(n);const t=tabOf(n);if(t&&!ks.length)leaves.push([n,Math.max(0,lv-1)]);ks.forEach(k=>walk(k,lv+1))};
-    sec.kids.forEach(c=>walk(c,0));
-    const blocks=leaves.map(([n,lv])=>{const t=tabOf(n);if(isStub(t)){if(q&&!cleanName(t.name).toLowerCase().includes(q))return '';return `<div class="ovt stub" style="--lv:${lv}"><div class="ovth" data-k="${esc(n.key||tabKey(t))}">${esc(cleanName(t.name))}<span class="tag" style="margin-left:6px">Empty</span></div></div>`}const us=unitsOf(t);const tm=cleanName(t.name).toLowerCase().includes(q);
+    const items=[];const walk=(n,lv)=>{const ks=tkids(n);const t=tabOf(n);if(t&&!ks.length)items.push(['l',n,lv]);ks.forEach(k=>walk(k,lv+1))};
+    sec.kids.forEach(c=>{const ks=tkids(c);if(ks.length){items.push(['g',c]);ks.forEach(k=>walk(k,1))}else walk(c,0)});
+    const leafHTML=([n,lv])=>{const t=tabOf(n);if(isStub(t)){if(q&&!cleanName(t.name).toLowerCase().includes(q))return '';return `<div class="ovt stub" style="--lv:${lv}"><div class="ovth" data-k="${esc(n.key||tabKey(t))}">${esc(cleanName(t.name))}<span class="tag" style="margin-left:6px">Empty</span></div></div>`}const us=unitsOf(t);const tm=cleanName(t.name).toLowerCase().includes(q);
       const compact=t.parent&&/면접 Q&A|문제은행/.test(TAB[t.parent].name0||TAB[t.parent].name);let ul=us.filter(u=>q?(tm&&!compact)||u.title.toLowerCase().includes(q):!compact);if(ul.length===1&&cleanName(ul[0].title).replace(/^\d+\.\s*/,'')===cleanName(t.name).replace(/^\d+\.\s*/,''))ul=[];if(q&&!ul.length&&!tm)return '';addHits(Math.max(1,ul.length));
-      return `<div class="ovt" style="--lv:${lv}"><div class="ovth" data-k="${esc(n.key||tabKey(t))}">${esc(cleanName(t.name))}${compact?`<span class="hn" style="margin-left:6px">${us.filter(u=>u.i>0).length||us.length}</span>`:''}${S.id==='amat'?'':`<span class="hsrc">${SRCL[t.doc.id]}</span>`}</div><ol>${ul.map(u=>{const k='u:'+t.id+'#'+u.i;const on=cur&&cur.tab===t&&cur.unit&&cur.unit.i==u.i;const st=QST[ukey(t,u.i)];return `<li data-k="${esc(P.mode==='unit'?k:tabKey(t))}" data-u="${esc(k)}" class="${on?'on':''}">${esc(cleanName(u.title))}${st?`<span class="tag ${st.ok/st.n>=.8?'ok':'mid'}">${Math.round(100*st.ok/st.n)}%</span>`:''}</li>`}).join('')}</ol></div>`}).join('');
+      return `<div class="ovt" style="--lv:${lv}"><div class="ovth" data-k="${esc(n.key||tabKey(t))}">${esc(cleanName(t.name))}${compact?`<span class="hn" style="margin-left:6px">${us.filter(u=>u.i>0).length||us.length}</span>`:''}${(S.id==='amat'||lv>0)?'':`<span class="hsrc">${SRCL[t.doc.id]}</span>`}</div><ol>${ul.map(u=>{const k='u:'+t.id+'#'+u.i;const on=cur&&cur.tab===t&&cur.unit&&cur.unit.i==u.i;const st=QST[ukey(t,u.i)];return `<li data-k="${esc(P.mode==='unit'?k:tabKey(t))}" data-u="${esc(k)}" class="${on?'on':''}">${esc(cleanName(u.title))}${st?`<span class="tag ${st.ok/st.n>=.8?'ok':'mid'}">${Math.round(100*st.ok/st.n)}%</span>`:''}</li>`}).join('')}</ol></div>`};
+    const parts=items.map(it=>{if(it[0]==='g'){const c=it[1];const t=tabOf(c);return ['g',`<div class="ovg"${t?` data-k="${esc(c.key||tabKey(t))}"`:''}>${esc(cleanName(t?t.name:c.label))}${S.id==='amat'?'':`<span class="hsrc">${esc(c.src||'')}</span>`}</div>`]}return ['l',leafHTML([it[1],it[2]])]});
+    const blocks=parts.filter((p,i)=>p[0]==='l'?p[1]:parts.slice(i+1).findIndex(x=>x[0]==='g')!==0&&parts.slice(i+1).some((x,k,arr)=>x[0]==='l'&&x[1]&&!arr.slice(0,k).some(y=>y[0]==='g'))).map(p=>p[1]).join('');
     if(q&&!blocks)return '';
     return `<div class="ovc" data-sec="${S.id}"><div class="ovch"><svg class="hico" style="width:20px;height:20px"><use href="#${S.ico}"/></svg>${S.en}<span class="note">${esc(S.ko)}</span></div><div class="ovcb">${blocks}</div></div>`}).join('')}
 function syncViews(){const hc=$('#paper.home .hcards');if(hc)hc.innerHTML=homeCards();if(!$('#ovw').hidden)renderOverview()}
